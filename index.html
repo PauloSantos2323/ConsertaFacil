@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conserta Fácil - Plataforma de Consertos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Tela de Login -->
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <div class="logo">
+                <h1>🔧 Conserta Fácil</h1>
+                <p>Revolucionando o mercado de consertos</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required placeholder="seu@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Senha</label>
+                    <input type="password" id="login-password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary">Entrar</button>
+                <p class="register-link">Não tem conta? <a href="#" id="show-register">Cadastre-se</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tela de Registro -->
+    <div id="register-screen" class="screen">
+        <div class="register-container">
+            <div class="logo">
+                <h1>🔧 Conserta Fácil</h1>
+                <p>Crie sua conta</p>
+            </div>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-name">Nome Completo</label>
+                    <input type="text" id="register-name" required placeholder="João Silva">
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" required placeholder="seu@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Senha</label>
+                    <input type="password" id="register-password" required placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                    <label for="register-role">Tipo de Usuário</label>
+                    <select id="register-role" required>
+                        <option value="">Selecione...</option>
+                        <option value="cliente">Cliente</option>
+                        <option value="tecnico">Técnico</option>
+                        <option value="gestor">Gestor</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Cadastrar</button>
+                <p class="register-link">Já tem conta? <a href="#" id="show-login">Fazer login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Cliente -->
+    <div id="cliente-screen" class="screen">
+        <nav class="navbar">
+            <div class="nav-brand">🔧 Conserta Fácil</div>
+            <div class="nav-user">
+                <span id="cliente-name"></span>
+                <button class="btn btn-secondary" id="logout-btn">Sair</button>
+            </div>
+        </nav>
+        <div class="container">
+            <h2>Meus Pedidos</h2>
+            <button class="btn btn-primary" id="new-order-btn">Novo Pedido</button>
+            <div id="cliente-orders" class="orders-grid"></div>
+        </div>
+    </div>
+
+    <!-- Dashboard Técnico -->
+    <div id="tecnico-screen" class="screen">
+        <nav class="navbar">
+            <div class="nav-brand">🔧 Conserta Fácil</div>
+            <div class="nav-user">
+                <span id="tecnico-name"></span>
+                <button class="btn btn-secondary" id="logout-btn-tecnico">Sair</button>
+            </div>
+        </nav>
+        <div class="container">
+            <h2>Painel Técnico</h2>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="pendentes">Pendentes</button>
+                <button class="tab-btn" data-tab="em-andamento">Em Andamento</button>
+                <button class="tab-btn" data-tab="concluidos">Concluídos</button>
+            </div>
+            <div id="tecnico-orders" class="orders-grid"></div>
+        </div>
+    </div>
+
+    <!-- Dashboard Gestor -->
+    <div id="gestor-screen" class="screen">
+        <nav class="navbar">
+            <div class="nav-brand">🔧 Conserta Fácil</div>
+            <div class="nav-user">
+                <span id="gestor-name"></span>
+                <button class="btn btn-secondary" id="logout-btn-gestor">Sair</button>
+            </div>
+        </nav>
+        <div class="container">
+            <h2>Painel de Gestão</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="total-orders">0</h3>
+                    <p>Total de Pedidos</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="pending-orders">0</h3>
+                    <p>Pendentes</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="in-progress-orders">0</h3>
+                    <p>Em Andamento</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="completed-orders">0</h3>
+                    <p>Concluídos</p>
+                </div>
+            </div>
+            
+            <!-- Planilha de Controle por Modelo -->
+            <div class="control-sheet-section">
+                <div class="section-header">
+                    <h2>📊 Controle de Assistências por Modelo</h2>
+                    <div class="sheet-controls">
+                        <select id="filter-status" class="filter-select">
+                            <option value="all">Todos os Status</option>
+                            <option value="concluido">Concluídos</option>
+                            <option value="pronto">Aguardando Pagamento</option>
+                            <option value="finalizados">Finalizados (Concluídos + Pronto)</option>
+                            <option value="reparo-recusado">Reparo Recusado</option>
+                        </select>
+                        <button class="btn btn-secondary" id="refresh-sheet">🔄 Atualizar</button>
+                    </div>
+                </div>
+                <div class="sheet-container">
+                    <table class="control-sheet">
+                        <thead>
+                            <tr>
+                                <th>Modelo</th>
+                                <th>Quantidade</th>
+                                <th>Percentual</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sheet-body">
+                            <!-- Dados serão inseridos aqui -->
+                        </tbody>
+                        <tfoot>
+                            <tr class="total-row">
+                                <td><strong>Total</strong></td>
+                                <td id="total-assistencias"><strong>0</strong></td>
+                                <td><strong>100%</strong></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+            
+            <h2 style="margin-top: 3rem;">Pedidos</h2>
+            <div id="gestor-orders" class="orders-grid"></div>
+        </div>
+    </div>
+
+    <!-- Modal Novo Pedido -->
+    <div id="new-order-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Novo Pedido de Conserto</h2>
+            <form id="new-order-form">
+                <div class="form-group">
+                    <label for="device-model">Modelo do Aparelho</label>
+                    <input type="text" id="device-model" required placeholder="Ex: iPhone 13">
+                </div>
+                <div class="form-group">
+                    <label for="device-problem">Descrição do Problema</label>
+                    <textarea id="device-problem" required placeholder="Descreva o problema do aparelho..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Criar Pedido</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Detalhes do Pedido -->
+    <div id="order-details-modal" class="modal">
+        <div class="modal-content large">
+            <span class="close">&times;</span>
+            <div id="order-details-content"></div>
+        </div>
+    </div>
+
+    <!-- Notificações -->
+    <div id="notifications-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
